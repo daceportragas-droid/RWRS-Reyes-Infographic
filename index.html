@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decoding Digital Connections | Hypertext & Intertext</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Scanline overlay -->
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- Cursor trail canvas -->
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========== BOOT SCREEN ========== -->
+  <div class="boot-screen" id="boot-screen">
+    <div class="boot-inner">
+      <div class="boot-logo">GHOSH<span>WORLDWIDE</span></div>
+      <p class="boot-sub">DIGITAL PARADISE INFOGRAPHIC SYSTEM v1.0</p>
+      <div class="boot-progress-wrap">
+        <div class="boot-progress-bar" id="boot-bar"></div>
+      </div>
+      <p class="boot-status" id="boot-status">Initializing hypertext modules...</p>
+      <p class="boot-skip" id="boot-skip">[PRESS ANY KEY TO SKIP]</p>
+    </div>
+  </div>
+
+  <!-- ========== WARNING DIALOG ========== -->
+  <div class="dialog-overlay" id="dialog-overlay" style="display:none;">
+    <div class="dialog-box">
+      <div class="dialog-titlebar">
+        <span>⚠ WARNING: REALITY!</span>
+        <button class="dialog-close" onclick="closeDialog()">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p>DO YOU WISH TO<br/>ENTER THE DIGITAL PARADISE?</p>
+        <div class="dialog-btns">
+          <button class="btn-dialog" onclick="enterSite()">CONTINUE</button>
+          <button class="btn-dialog secondary" onclick="closeDialog()">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN SITE ========== -->
+  <main id="main-site" style="display:none;">
+
+    <!-- TOP NAV BAR -->
+    <nav class="top-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">
+          <span class="pixel-dot"></span>
+          DIGITAL CONNECTIONS
+        </div>
+        <div class="nav-links">
+          <a href="#definitions" class="nav-link">DEFINE</a>
+          <a href="#distinction" class="nav-link">COMPARE</a>
+          <a href="#hypertext" class="nav-link">HYPERTEXT</a>
+          <a href="#intertext" class="nav-link">INTERTEXT</a>
+          <a href="#quiz" class="nav-link blink-me">QUIZ</a>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#definitions" onclick="toggleMenu()">DEFINE</a>
+        <a href="#distinction" onclick="toggleMenu()">COMPARE</a>
+        <a href="#hypertext" onclick="toggleMenu()">HYPERTEXT</a>
+        <a href="#intertext" onclick="toggleMenu()">INTERTEXT</a>
+        <a href="#quiz" onclick="toggleMenu()">QUIZ</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-loading">
+        <div class="pixel-bars">
+          <div class="pb" style="--d:0s"></div>
+          <div class="pb" style="--d:.1s"></div>
+          <div class="pb" style="--d:.2s"></div>
+          <div class="pb" style="--d:.3s"></div>
+          <div class="pb" style="--d:.4s"></div>
+          <div class="pb" style="--d:.5s"></div>
+          <div class="pb" style="--d:.6s"></div>
+        </div>
+        <span class="loading-label">LOADING...</span>
+      </div>
+
+      <div class="hero-window">
+        <div class="win-title-bar">
+          <span>DIGITAL PARADISE AT — GRADE 11 RWRS</span>
+          <div class="win-controls">
+            <span>_</span><span>□</span><span>✕</span>
+          </div>
+        </div>
+        <div class="hero-content">
+          <h1 class="hero-title">DECODING<br/>DIGITAL<br/>CONNECTIONS</h1>
+          <p class="hero-sub">Understanding <span class="hl-blue">Hypertext</span> and <span class="hl-green">Intertext</span><br/>in Social Media and Print Media</p>
+          <div class="hero-tags">
+            <span class="tag">GRADE 11</span>
+            <span class="tag">READING &amp; WRITING SKILLS</span>
+            <span class="tag">2ND SEM · SY 2025–2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-widget">
+        <div class="note-titlebar">Note ═══════════════</div>
+        <p>"A WORLD INSIDE THE COMPUTER WHERE<br/>MAN HAS NEVER BEEN."</p>
+      </div>
+
+      <!-- Pixel cursors -->
+      <div class="pixel-cursors" aria-hidden="true">
+        <span class="pcursor c1">↖</span>
+        <span class="pcursor c2">↖</span>
+        <span class="pcursor c3">↖</span>
+      </div>
+    </section>
+
+    <!-- ========== DEFINITIONS ========== -->
+    <section class="section" id="definitions">
+      <div class="container">
+        <div class="section-hdr">
+          <div class="section-icon">📡</div>
+          <div>
+            <h2 class="section-title">WHAT ARE THEY?</h2>
+            <p class="section-sub">Click each card to expand the full definition</p>
+          </div>
+          <div class="dashed-line"></div>
+        </div>
+
+        <div class="def-grid">
+
+          <!-- Hypertext Card -->
+          <div class="def-card" id="def-hyper" onclick="toggleDef('hyper')">
+            <div class="def-card-head blue">
+              <span class="def-dot"></span>
+              HYPERTEXT
+              <span class="expand-arrow" id="arrow-hyper">▼</span>
+            </div>
+            <div class="def-card-body">
+              <p class="def-short">Text that <span class="kw-blue">links</span> to other text — clickable connections that navigate readers through digital space.</p>
+              <div class="def-expanded" id="exp-hyper">
+                <hr class="pixel-hr" />
+                <p><strong>Key Features:</strong></p>
+                <ul class="pixel-list">
+                  <li>Non-linear navigation through content</li>
+                  <li>Clickable links, buttons, URLs</li>
+                  <li>Found in websites, social media, e-books</li>
+                  <li>Connects readers to external or internal content</li>
+                </ul>
+                <p class="def-source">📚 Coined by Ted Nelson (1965) — the foundation of the World Wide Web</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intertext Card -->
+          <div class="def-card" id="def-inter" onclick="toggleDef('inter')">
+            <div class="def-card-head green">
+              <span class="def-dot"></span>
+              INTERTEXT
+              <span class="expand-arrow" id="arrow-inter">▼</span>
+            </div>
+            <div class="def-card-body">
+              <p class="def-short">Text that <span class="kw-green">references or echoes</span> another text — cultural allusions, parodies, memes, and shared meanings.</p>
+              <div class="def-expanded" id="exp-inter">
+                <hr class="pixel-hr" />
+                <p><strong>Key Features:</strong></p>
+                <ul class="pixel-list">
+                  <li>References to other texts, media, or culture</li>
+                  <li>Memes, quotes, parodies, trends, sounds</li>
+                  <li>Found in TikTok, social media, advertising</li>
+                  <li>Meaning depends on shared cultural knowledge</li>
+                </ul>
+                <p class="def-source">📚 Coined by Julia Kristeva (1966) — every text is a mosaic of other texts</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DISTINCTION TABLE ========== -->
+    <section class="section alt-bg" id="distinction">
+      <div class="container">
+        <div class="section-hdr">
+          <div class="section-icon">⚖</div>
+          <div>
+            <h2 class="section-title">HYPERTEXT vs INTERTEXT</h2>
+            <p class="section-sub">Side-by-side comparison — click any row to highlight it</p>
+          </div>
+          <div class="dashed-line"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="distinction-table" id="distinction-table">
+            <thead>
+              <tr>
+                <th>CATEGORY</th>
+                <th class="th-blue">HYPERTEXT</th>
+                <th class="th-green">INTERTEXT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="highlightRow(this)">
+                <td class="row-label">Definition</td>
+                <td>Text linked to other text via clickable elements</td>
+                <td>Text that references or is shaped by other texts</td>
+              </tr>
+              <tr onclick="highlightRow(this)">
+                <td class="row-label">Medium</td>
+                <td>Digital / online environments</td>
+                <td>Both digital and print media</td>
+              </tr>
+              <tr onclick="highlightRow(this)">
+                <td class="row-label">How It Works</td>
+                <td>User clicks a link and navigates elsewhere</td>
+                <td>Reader recognizes reference and gains deeper meaning</td>
+              </tr>
+              <tr onclick="highlightRow(this)">
+                <td class="row-label">Examples</td>
+                <td>URLs, "Read More" buttons, Facebook links</td>
+                <td>Memes, TikTok trends, movie references, parodies</td>
+              </tr>
+              <tr onclick="highlightRow(this)">
+                <td class="row-label">Requires</td>
+                <td>Internet connection / device</td>
+                <td>Cultural or contextual knowledge</td>
+              </tr>
+              <tr onclick="highlightRow(this)">
+                <td class="row-label">Purpose</td>
+                <td>Navigation & information access</td>
+                <td>Shared meaning-making & cultural connection</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-hint">[CLICK ANY ROW TO HIGHLIGHT]</p>
+      </div>
+    </section>
+
+    <!-- ========== HYPERTEXT EXAMPLES ========== -->
+    <section class="section" id="hypertext">
+      <div class="container">
+        <div class="section-hdr">
+          <div class="section-icon blue-icon">🔗</div>
+          <div>
+            <h2 class="section-title" style="color: var(--blue-mid);">HYPERTEXT EXAMPLES</h2>
+            <p class="section-sub">Real-world clickable connections that navigate meaning</p>
+          </div>
+          <div class="dashed-line"></div>
+        </div>
+
+        <div class="examples-grid">
+
+          <!-- HYPERTEXT EXAMPLE 1 -->
+          <div class="example-card hypertext-card reveal-card">
+            <div class="ex-topbar blue-bar">
+              <span class="ex-num">HT-01</span>
+              <span class="ex-type-badge">HYPERTEXT</span>
+            </div>
+            <div class="ex-body">
+              <div class="ex-platform-tag">
+                <span class="platform-icon">📘</span>
+                <span>FACEBOOK POST LINK</span>
+              </div>
+              <h3 class="ex-title">Facebook Shared Post — Clickable URL</h3>
+              <div class="ex-mockup blue-mockup">
+                <div class="mockup-url-bar">
+                  <span class="url-dot r"></span>
+                  <span class="url-dot y"></span>
+                  <span class="url-dot g"></span>
+                  <span class="url-text">facebook.com/share/p/18JbUVEJju/</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="fb-post-header">
+                    <div class="fb-avatar">👤</div>
+                    <div>
+                      <p class="fb-name">Facebook User</p>
+                      <p class="fb-time">📌 Shared a post · Public</p>
+                    </div>
+                  </div>
+                  <p class="mockup-headline">A post shared on Facebook containing a link that directs users to external content — the link itself IS the hypertext.</p>
+                  <a class="mockup-link-btn" href="https://www.facebook.com/share/p/18JbUVEJju/" target="_blank">OPEN POST →</a>
+                </div>
+              </div>
+              <div class="meaning-box blue-meaning">
+                <p class="meaning-label">HOW MEANING IS CREATED:</p>
+                <p class="meaning-text">
+                  This Facebook shared post contains a clickable hyperlink (URL). When a user sees this post and taps the link, they are instantly navigated away from their Facebook feed to a separate webpage — a different "text." The post alone gives limited information; the full meaning is only unlocked by clicking through. This is the essence of hypertext: <strong>non-linear reading where the reader controls the path</strong> and meaning is built across multiple connected documents.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- HYPERTEXT EXAMPLE 2 -->
+          <div class="example-card hypertext-card reveal-card">
+            <div class="ex-topbar blue-bar">
+              <span class="ex-num">HT-02</span>
+              <span class="ex-type-badge">HYPERTEXT</span>
+            </div>
+            <div class="ex-body">
+              <div class="ex-platform-tag">
+                <span class="platform-icon">📘</span>
+                <span>FACEBOOK POST LINK</span>
+              </div>
+              <h3 class="ex-title">Facebook Share Link — Navigate to Source</h3>
+              <div class="ex-mockup blue-mockup">
+                <div class="mockup-url-bar">
+                  <span class="url-dot r"></span>
+                  <span class="url-dot y"></span>
+                  <span class="url-dot g"></span>
+                  <span class="url-text">facebook.com/share/p/18gfnARGLj/</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="fb-post-header">
+                    <div class="fb-avatar">👤</div>
+                    <div>
+                      <p class="fb-name">Facebook User</p>
+                      <p class="fb-time">🔗 Shared a link · Public</p>
+                    </div>
+                  </div>
+                  <p class="mockup-headline">Another Facebook post with an embedded share link — clicking it transports the reader to a completely different digital text or source page.</p>
+                  <a class="mockup-link-btn" href="https://www.facebook.com/share/p/18gfnARGLj/" target="_blank">OPEN POST →</a>
+                </div>
+              </div>
+              <div class="meaning-box blue-meaning">
+                <p class="meaning-label">HOW MEANING IS CREATED:</p>
+                <p class="meaning-text">
+                  The shareable Facebook link acts as a <strong>gateway between texts</strong>. The reader starts on their Facebook feed (Text A), sees a post with a URL, clicks it, and arrives at a new page (Text B). Without the hyperlink, the two texts remain separate and disconnected. The hyperlink is what <em>creates the connection</em> — meaning is not in one post alone but in the networked relationship between the two pages, which is the defining feature of hypertext.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INTERTEXT EXAMPLES ========== -->
+    <section class="section alt-bg" id="intertext">
+      <div class="container">
+        <div class="section-hdr">
+          <div class="section-icon green-icon">🔁</div>
+          <div>
+            <h2 class="section-title" style="color: var(--green-mid);">INTERTEXT EXAMPLES</h2>
+            <p class="section-sub">Cultural references that build meaning through connection</p>
+          </div>
+          <div class="dashed-line"></div>
+        </div>
+
+        <div class="examples-grid">
+
+          <!-- INTERTEXT EXAMPLE 1 — 67 Brazilian Dance -->
+          <div class="example-card intertext-card reveal-card">
+            <div class="ex-topbar green-bar">
+              <span class="ex-num">IT-01</span>
+              <span class="ex-type-badge green-badge">INTERTEXT</span>
+            </div>
+            <div class="ex-body">
+              <div class="ex-platform-tag green-platform">
+                <span class="platform-icon">🎵</span>
+                <span>TIKTOK DANCE TREND</span>
+              </div>
+              <h3 class="ex-title">"67" Brazilian Dance Challenge</h3>
+
+              <!-- Audio Player -->
+              <div class="audio-player-wrap green-player">
+                <div class="audio-top-bar">
+                  <span class="audio-label">🎧 PLAY THE TREND AUDIO</span>
+                  <span class="audio-sub">Brazilian Phonk / Funk — Arthur Lima</span>
+                </div>
+                <div class="audio-controls">
+                  <button class="play-btn" id="play-btn-1" onclick="toggleAudio('audio1', 'play-btn-1')">▶ PLAY</button>
+                  <div class="audio-bar-wrap">
+                    <div class="audio-progress-bar" id="bar1"></div>
+                  </div>
+                  <span class="audio-time" id="time1">0:00</span>
+                </div>
+                <audio id="audio1" preload="auto">
+                  <source src="67-brazilian-dance.mp3" type="audio/mpeg" />
+                </audio>
+                <p class="audio-note">🎵 67 Brazilian Dance — Arthur Lima (Brazilian Phonk)</p>
+              </div>
+
+              <div class="tiktok-mockup-full">
+                <div class="tiktok-header">
+                  <span class="tiktok-icon">🎵</span>
+                  <div>
+                    <p class="tiktok-username">@arthurlimaoficial & millions of TikTokers worldwide</p>
+                    <p class="tiktok-hashtags">#67 #BrazilianDance #SixSeven #DanceTrend #fyp</p>
+                  </div>
+                </div>
+                <div class="tiktok-video-area">
+                  <p class="tiktok-placeholder">🕺 Original: Arthur Lima's viral "67" dance</p>
+                  <p class="tiktok-placeholder" style="font-size:10px; margin-top:6px;">Millions recreate the same choreography using the same Brazilian Phonk audio</p>
+                  <div class="tiktok-stats">
+                    <span>❤️ 4.1B+ views</span>
+                    <span>🔁 Millions of recreations</span>
+                    <span>🌍 Worldwide</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="meaning-box green-meaning">
+                <p class="meaning-label">HOW MEANING IS CREATED:</p>
+                <p class="meaning-text">
+                  The "67" Brazilian dance challenge is a textbook intertext example. Creator Arthur Lima posted a specific choreography set to a Brazilian Phonk/Funk beat — the <strong>original "text."</strong> Millions of TikTokers then recreated, referenced, and remixed those same moves using the same audio. The meaning of each new video is built entirely on recognizing the <strong>original dance and sound</strong> — without knowing the trend, the video is just someone dancing. But once you know the "67" challenge, you instantly understand the reference, the cultural moment, and the community behind it. This is exactly what Julia Kristeva meant: every text is a mosaic of other texts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERTEXT EXAMPLE 2 — SpongeBob Big Guy -->
+          <div class="example-card intertext-card reveal-card">
+            <div class="ex-topbar green-bar">
+              <span class="ex-num">IT-02</span>
+              <span class="ex-type-badge green-badge">INTERTEXT</span>
+            </div>
+            <div class="ex-body">
+              <div class="ex-platform-tag green-platform">
+                <span class="platform-icon">🧽</span>
+                <span>TIKTOK / MOVIE SOUNDTRACK TREND</span>
+              </div>
+              <h3 class="ex-title">Ice Spice — "Big Guy" SpongeBob Dance</h3>
+
+              <!-- Audio Player -->
+              <div class="audio-player-wrap green-player">
+                <div class="audio-top-bar">
+                  <span class="audio-label">🎧 PLAY THE TREND AUDIO</span>
+                  <span class="audio-sub">Ice Spice — "Big Guy" (SpongeBob Movie OST)</span>
+                </div>
+                <div class="audio-controls">
+                  <button class="play-btn" id="play-btn-2" onclick="toggleAudio('audio2', 'play-btn-2')">▶ PLAY</button>
+                  <div class="audio-bar-wrap">
+                    <div class="audio-progress-bar" id="bar2"></div>
+                  </div>
+                  <span class="audio-time" id="time2">0:00</span>
+                </div>
+                <audio id="audio2" preload="auto">
+                  <source src="spongebob-big-guy.mp3" type="audio/mpeg" />
+                </audio>
+                <p class="audio-note">🧽 Ice Spice — "Big Guy" (SpongeBob Movie Soundtrack)</p>
+              </div>
+
+              <div class="tiktok-mockup-full">
+                <div class="tiktok-header">
+                  <span class="tiktok-icon">🧽</span>
+                  <div>
+                    <p class="tiktok-username">@icespice + 4.9M TikTok creators</p>
+                    <p class="tiktok-hashtags">#BigGuy #SpongeBob #BigGuyPantsOkay #DanceTrend #IceSpice</p>
+                  </div>
+                </div>
+                <div class="tiktok-video-area">
+                  <p class="tiktok-placeholder">🧽 "SpongeBob, big guy, pants okay"</p>
+                  <p class="tiktok-placeholder" style="font-size:10px; margin-top:6px;">Dance created by Louis Da Silva — recreated 4.9M+ times on TikTok worldwide</p>
+                  <div class="tiktok-stats">
+                    <span>❤️ 4.1B+ views</span>
+                    <span>🎬 SpongeBob Movie OST</span>
+                    <span>#2 TikTok Charts</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="meaning-box green-meaning">
+                <p class="meaning-label">HOW MEANING IS CREATED:</p>
+                <p class="meaning-text">
+                  "Big Guy" by Ice Spice is a deeply layered intertext. The song references <strong>SpongeBob SquarePants</strong> (a text millions grew up with), was made for <em>The SpongeBob Movie: Search for SquarePants</em> (another text), and even samples M.I.A.'s 2012 hit "Bad Girls" (yet another text). When TikTokers recreate the dance, they are referencing Ice Spice's choreography AND the SpongeBob universe simultaneously. The phrase <em>"SpongeBob big guy pants okay"</em> is only funny and meaningful because the audience already knows SpongeBob. This is intertext at its most powerful — <strong>three layers of cultural references</strong> creating one viral moment.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INTERACTIVE QUIZ ========== -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-hdr">
+          <div class="section-icon">🎮</div>
+          <div>
+            <h2 class="section-title">QUIZ: TEST YOUR KNOWLEDGE</h2>
+            <p class="section-sub">Identify whether each scenario is Hypertext or Intertext</p>
+          </div>
+          <div class="dashed-line"></div>
+        </div>
+
+        <div class="quiz-window">
+          <div class="win-title-bar">
+            <span>QUIZ.EXE — DIGITAL LITERACY CHALLENGE</span>
+            <div class="win-controls"><span>_</span><span>□</span><span>✕</span></div>
+          </div>
+          <div class="quiz-body">
+            <div class="quiz-score-bar">
+              <span class="score-label">SCORE:</span>
+              <span class="score-val" id="quiz-score">0 / 5</span>
+              <button class="btn-reset" onclick="resetQuiz()">↺ RESET</button>
+            </div>
+
+            <div id="quiz-container">
+              <!-- Questions are injected by JS -->
+            </div>
+
+            <div class="quiz-result" id="quiz-result" style="display:none;">
+              <div class="result-box">
+                <p class="result-label">GAME OVER</p>
+                <p class="result-score" id="final-score"></p>
+                <p class="result-msg" id="final-msg"></p>
+                <button class="btn-dialog" onclick="resetQuiz()">↺ PLAY AGAIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-logo">GHOSHWORLDWIDE</div>
+          <p class="footer-sub">Grade 11 · Reading and Writing Skills · 2nd Semester SY 2025–2026</p>
+          <p class="footer-sub">Individual Performance Task — Digital Media Analyst</p>
+          <div class="footer-pixel-row" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="footer-credit">"A WORLD INSIDE THE COMPUTER WHERE MAN HAS NEVER BEEN."</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
